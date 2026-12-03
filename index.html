@@ -420,6 +420,19 @@ h1,h2,h3{font-family:var(--fd);font-weight:400;letter-spacing:0}
 .mr{right:max(0.6vw,8px);width:clamp(140px,13vw,190px)}
 @media (min-width:1400px){.mtree{display:block}}
 .l2b{display:block}
+.burger{display:none}
+@media (max-width:760px){
+ .mast{position:relative;flex-wrap:nowrap;align-items:flex-start}
+ .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;margin:14px 6px 0 auto;width:46px;height:46px;padding:0 11px;border:1.5px solid #3B2A22;border-radius:12px;background:var(--cream);cursor:pointer}
+ .burger span{display:block;height:2px;background:#3B2A22;border-radius:2px;transition:transform .2s,opacity .2s}
+ .mast.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .mast.open .burger span:nth-child(2){opacity:0}
+ .mast.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .mast nav,.mast nav[id]{display:none;position:absolute;top:68px;right:18px;z-index:40;flex-direction:column;align-items:stretch;gap:0;min-width:230px;padding:8px 18px;background:var(--cream);border:1.5px solid #3B2A22;border-radius:14px;box-shadow:0 14px 30px -14px rgba(59,42,34,.45);text-align:left}
+ .mast.open nav{display:flex}
+ .mast nav a,.mast nav a.nreq{display:block;font-size:18px;padding:12px 0;border-bottom:1px solid rgba(59,42,34,.15)}
+ .mast nav a:last-child{border-bottom:0}
+}
 .mast nav a.nreq{display:none}
 @media (max-width:760px){
  .mast nav{flex:1;justify-content:flex-end;flex-wrap:wrap;gap:2px 16px;text-align:right}
@@ -499,7 +512,8 @@ h1,h2,h3{font-family:var(--fd);font-weight:400;letter-spacing:0}
 
 <div class="mast" role="banner">
   <a class="hang" href="#home" aria-label="Redwood &amp; Robin, home"><img class="sgn2" src="img-01.webp" alt="" width="880" height="892"></a>
-  <nav aria-label="Main">
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+  <nav aria-label="Main" id="mainnav">
     <a href="#work" data-link="work">Work</a>
     <a href="#pricing" data-link="pricing">Pricing</a>
     <a href="#inquire" data-link="inquire" class="nreq">Request a consultation</a>
@@ -706,6 +720,13 @@ h1,h2,h3{font-family:var(--fd);font-weight:400;letter-spacing:0}
 
   const root = document.documentElement;
   root.dataset.scheme = 'robin'; root.dataset.bg = 'speckled'; root.dataset.font = 'caslon';
+  /* Mobile menu */
+  const mast=document.querySelector('.mast'), burger=mast&&mast.querySelector('.burger');
+  if(burger){const set=o=>{mast.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+    burger.addEventListener('click',e=>{e.stopPropagation();set(!mast.classList.contains('open'))});
+    mast.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+    document.addEventListener('click',e=>{if(!mast.contains(e.target))set(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
   /* Rotating business type in the headline */
   const words = ['café', 'bakery', 'studio', 'restaurant', 'salon', 'bookshop', 'florist', 'barbershop', 'boutique', 'pizzeria', 'deli', 'gallery', 'brewery', 'spa', 'shop'];
   const rot = document.getElementById('rot');
