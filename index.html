@@ -809,7 +809,7 @@ document.documentElement.classList.add('js');
     s.classList.add('top');s.classList.remove('ph-in');          /* the content fades away */
     await sleep(550);
     street.classList.add('on');resetStreet();pickInner();
-    stage.scrollLeft=Math.max(0,inner.offsetWidth*WALK[from][0]-stage.clientWidth/2);window.scrollTo(0,0);
+    stage.scrollLeft=0;window.scrollTo(0,0);                   /* come back to the standard Main Street view, no sideways shift */
     s.classList.add('leave');                                    /* the room fades straight back to Main Street */
     await sleep(950);
     s.classList.remove('leave');
