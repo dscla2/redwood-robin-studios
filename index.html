@@ -596,7 +596,7 @@ dialog.agree h2:focus{outline:none}</style></head>
             </div>
           </fieldset>
           <label for="msg" class="othermsg" hidden>Tell us a little about what you need<textarea id="msg" name="message" rows="2" maxlength="600" placeholder="A sentence or two is plenty."></textarea></label>
-          <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company_site" tabindex="-1" autocomplete="off"></label>
           <p class="err" id="err" role="alert"></p>
           <div><button class="btn" type="submit">Request a consultation</button></div>
         </form>
@@ -875,9 +875,14 @@ document.documentElement.classList.add('js');
   /* phone menu */
   const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
   if(burger&&mnav){
-    const setMenu=o=>{mnav.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);if(o){const f=mnav.querySelector('a');f&&f.focus({preventScroll:true});}};
+    const setMenu=(o,byClick)=>{mnav.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);if(o){const f=mnav.querySelector('a');f&&f.focus({preventScroll:true,focusVisible:!byClick});}};
     burger.addEventListener('click',()=>setMenu(!mnav.classList.contains('open')));
-    mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{viaMenu=true;setMenu(false);}));
+    mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{viaMenu=viewFor(a.hash)!==current;setMenu(false);}));
+    /* on Main Street, a click anywhere but a building sign opens the menu; a click off the menu links closes it */
+    let finishing=false;
+    document.addEventListener('pointerdown',()=>{finishing=animating;},true);   /* a click that only skips a walk doesn't count */
+    street.addEventListener('click',e=>{if(current!=='street'||animating||finishing||e.target.closest('a,button')||document.documentElement.classList.contains('intro-on'))return;setMenu(true,true);});
+    mnav.addEventListener('click',e=>{if(!e.target.closest('a'))setMenu(false);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mnav.classList.contains('open')){setMenu(false);burger.focus();}});
   }
 
@@ -928,9 +933,12 @@ document.documentElement.classList.add('js');
 
 /* Inquiry form */
 (()=>{
-  // For the live site, set this to your form service URL (for example a Formspree endpoint).
-  const FORM_ENDPOINT = '';
+  // Google Apps Script web app: adds a row to the inquiry sheet and emails an alert.
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw-K1Fb_9HZt9X9HL8hoidraQMiKV3Rz4wKMAuhBdPjCwCKOP6bazlQzjeGMHRIvZXWrw/exec';
   const form = document.getElementById('f'), err = document.getElementById('err'), done = document.getElementById('done');
+  const send = form.querySelector('[type=submit]'), sendLabel = send.textContent;
+  let sending = false;
+  const busy = on => { sending = on; send.disabled = on; send.textContent = on ? 'Sending…' : sendLabel; };
   const KEY = 'rr-inquiry-draft', FIELDS = ['name', 'business', 'email', 'phone', 'website', 'message'];
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -941,6 +949,7 @@ document.documentElement.classList.add('js');
   });
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     err.textContent = '';
     const missing = [...form.querySelectorAll('[required]')].filter(el => !el.value.trim());
     if (missing.length) { err.textContent = 'Please add your name, business and email.'; missing[0].focus(); return; }
@@ -954,13 +963,13 @@ document.documentElement.classList.add('js');
       }
     }
     delete form.dataset.agreed;
-    if (FORM_ENDPOINT) {
-      try {
-        const fd = new FormData(form); fd.set('need', fd.getAll('need').join(', ')); fd.set('page', location.href);
-        if (/script\.google\.com/.test(FORM_ENDPOINT)) { await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd) }); }
-        else { const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd }); if (!r.ok) throw new Error(); }
-      } catch (x) { err.textContent = 'Something went wrong. Please try again in a moment.'; return; }
-    }
+    const fd = new FormData(form); fd.set('need', fd.getAll('need').join(', ')); fd.set('page', window.location.pathname);
+    busy(true);
+    try {
+      // The script reads form fields, not JSON. Its response can't be read (no CORS), so a resolved request counts as sent.
+      await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd) });
+    } catch (x) { err.textContent = 'Something went wrong. Please try again in a moment.'; return; }
+    finally { busy(false); }
     try { localStorage.removeItem(KEY); } catch (x) {}
     form.reset();
     if (done.showModal) done.showModal(); else alert('Thanks for getting in touch. We will be in touch within 1-2 business days.');
