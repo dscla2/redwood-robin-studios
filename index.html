@@ -17,8 +17,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://redwoodrobin.studio/og-image.png?v=2">
 <link rel="canonical" href="https://redwoodrobin.studio/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://redwoodrobin.studio/og-image.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg">
@@ -64,7 +62,6 @@ p{margin:0 0 1em}
 .stage{position:absolute;left:0;right:0;top:0;height:var(--A);overflow:hidden;overflow:clip;background:#141B18}
 .stage::before{content:"";position:absolute;inset:-40px;background:url(assets/s2/street.webp) center/cover;filter:blur(24px) brightness(.8);pointer-events:none}
 .stage::-webkit-scrollbar{display:none}
-.stage.fixed{overflow-x:hidden}
 .stage .inner{position:absolute;left:calc((100vw - var(--W)) / 2);top:var(--oy);width:var(--W);height:var(--H);transform-origin:0 0;will-change:transform;container-type:inline-size}
 .stage img.street{width:100%;height:100%}
 .stage .inner.tall{display:none}
@@ -93,11 +90,6 @@ p{margin:0 0 1em}
 #rot.out{opacity:0;transform:translateY(-.12em)}
 .sky .lead{font-size:clamp(15.5px,1.02cqw,19.5px);line-height:1.45;margin:.6em 0 0;color:#2b3b42}
 .streetpage.leaving .sky{opacity:0;transition:opacity .5s}
-.pan{position:absolute;z-index:4;top:calc(var(--A) / 2 - 24px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(33,50,58,.5);background:rgba(var(--paper-a),.85);color:var(--ink);font:400 28px/1 var(--f);cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
-.pan:hover{background:var(--paper2)}
-.pan.show{display:none}
-.pl{left:10px}.pr{right:10px}
-.streetpage.leaving .pan{display:none}
 
 /* ================= ROOMS ================= */
 .sitefoot{position:fixed;z-index:8;left:0;right:0;bottom:0;height:34px;padding:0 clamp(14px,2.2vw,30px);background:rgba(18,24,22,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -105,8 +97,6 @@ p{margin:0 0 1em}
 .room.top{z-index:5}
 .room-bg{position:absolute;inset:0;overflow:hidden;background:#141B18}
 .room-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.room-bg .ext{opacity:0;transition:opacity 1.1s ease}
-.room.ph-ext .room-bg .ext{opacity:1}
 .room-bg .int{opacity:0;transition:opacity 1.1s ease,filter 2.2s ease,transform 2.6s var(--out)}
 .room.ph-int .room-bg .int{opacity:1}
 /* the photo softens and dims as the content comes into focus */
@@ -122,14 +112,9 @@ p{margin:0 0 1em}
 .room.ph-in .panel{transform:none}
 .instant,.instant *{transition:none!important}
 .room.walkin .room-bg{background-color:transparent;transition:background-color 1.35s ease}
-.room.walkin.ph-ext .room-bg{background-color:#141B18}
-.room.walkin .room-bg .ext{transform-origin:var(--door,50% 62%);transition:opacity 1.35s cubic-bezier(.4,0,.2,1),transform 1.95s cubic-bezier(.45,.05,.3,1)}
-.room.walkin.push .room-bg .ext{transform:scale(1.32)}
 .room.walkin .room-bg .int{transition:opacity 1.3s cubic-bezier(.4,0,.2,1),filter 2.2s ease,transform 2.8s cubic-bezier(.25,.1,.25,1);transform:scale(.97)}
 .room.walkin.ph-int .room-bg .int{transform:none}
 .room.walkin.ph-in .room-bg .int{transform:scale(1.03)}
-.room-about .ext.is-tall{--door:50% 75%}.room-process .ext.is-tall{--door:51% 54%}.room-pricing .ext.is-tall{--door:50% 60%}.room-contact .ext.is-tall{--door:48% 57%}.room-work .ext.is-tall{--door:50% 60%}
-.room-about{--door:52% 72%}.room-process{--door:52% 58%}.room-pricing{--door:50% 66%}.room-work{--door:52% 62%}.room-contact{--door:45% 62%}
 
 .wayfind{position:absolute;z-index:6;top:clamp(14px,2.4vh,24px);left:clamp(14px,2.4vw,32px)}
 .wayfind a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;color:var(--paper);font:italic 400 20px var(--f);text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.55)}
@@ -451,7 +436,7 @@ dialog.agree h2:focus{outline:none}</style></head>
 <main id="main">
 
 <!-- ================= MAIN STREET ================= -->
-<section data-view="street" id="main-street" class="streetpage" aria-labelledby="street-h">
+<section data-view="street" id="main-street" class="streetpage" aria-label="Redwood &amp; Robin Web Studio, Main Street">
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
   <div class="hellologo" aria-hidden="true"><div class="hlwrap"><img class="hb" src="assets/s2/intro-bird.webp" alt="" width="1200" height="737"><img class="hn" src="assets/s2/intro-name.webp" alt="" width="1200" height="737"><img class="hs" src="assets/s2/intro-sub.webp" alt="" width="1200" height="737"></div></div>
   <div class="stage" id="stage">
@@ -464,7 +449,7 @@ dialog.agree h2:focus{outline:none}</style></head>
         <a class="spot" href="#work" data-go="work" style="left:75.120%;top:27.099%;width:6.998%;height:8.927%" aria-label="Our Work"><img class="lit" src="assets/s2/lit-work.png" alt=""></a>
         <a class="spot" href="#contact" data-go="contact" style="left:82.237%;top:62.062%;width:9.988%;height:19.766%" aria-label="Contact Us"><img class="lit" src="assets/s2/lit-contact.png" alt=""></a>
       </nav>
-      <h1 class="vh" id="street-h">Redwood &amp; Robin Web Studio, Main Street</h1>
+      <h1 class="vh" id="street-h-desktop">Redwood &amp; Robin Web Studio, Main Street</h1>
     </div>
     <div class="inner tall" id="streetInnerTall">
       <img class="street" src="assets/s2/street-tall-x.webp" alt="" width="941" height="2152" loading="lazy">
@@ -475,15 +460,14 @@ dialog.agree h2:focus{outline:none}</style></head>
         <a class="spot" href="#work" data-go="work" style="left:75.133%;top:38.935%;width:7.864%;height:3.768%" aria-label="Our Work"><img class="lit" src="assets/s2/tlit-work.png" alt=""></a>
         <a class="spot" href="#contact" data-go="contact" style="left:80.021%;top:53.768%;width:12.540%;height:7.117%" aria-label="Contact Us"><img class="lit" src="assets/s2/tlit-contact.png" alt=""></a>
       </nav>
-      <h1 class="vh" id="street-h">Redwood &amp; Robin Web Studio, Main Street</h1>
+      <h1 class="vh" id="street-h-phone">Redwood &amp; Robin Web Studio, Main Street</h1>
     </div>
   </div>
-  <button class="pan pl" type="button" aria-label="Look left along the street">‹</button><button class="pan pr" type="button" aria-label="Look right along the street">›</button>
 
 </section>
 
 <section data-view="about" id="about" class="room room-about lay-scrim" aria-labelledby="about-h">
-  <div class="room-bg" aria-hidden="true"><img class="ext" data-src="assets/s2/ext-about.webp" data-tall="assets/s2/ext-about-tall.webp" alt=""><img class="int" data-src="assets/s2/int-about.webp" alt=""><div class="shade"></div></div>
+  <div class="room-bg" aria-hidden="true"><img class="int" data-src="assets/s2/int-about.webp" alt=""><div class="shade"></div></div>
   <div class="room-body">
     <nav class="wayfind" aria-label="Back"><a href="#main-street" data-back><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></nav>
     <div class="panel">
@@ -495,7 +479,7 @@ dialog.agree h2:focus{outline:none}</style></head>
   </div>
 </section>
 <section data-view="process" id="process" class="room room-process lay-scrim wide" aria-labelledby="process-h">
-  <div class="room-bg" aria-hidden="true"><img class="ext" data-src="assets/s2/ext-process.webp" data-tall="assets/s2/ext-process-tall.webp" alt=""><img class="int" data-src="assets/s2/int-process.webp" alt=""><div class="shade"></div></div>
+  <div class="room-bg" aria-hidden="true"><img class="int" data-src="assets/s2/int-process.webp" alt=""><div class="shade"></div></div>
   <div class="room-body">
     <nav class="wayfind" aria-label="Back"><a href="#main-street" data-back><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></nav>
     <div class="panel">
@@ -511,7 +495,7 @@ dialog.agree h2:focus{outline:none}</style></head>
   </div>
 </section>
 <section data-view="pricing" id="pricing" class="room room-pricing lay-scrim wide" aria-labelledby="pricing-h">
-  <div class="room-bg" aria-hidden="true"><img class="ext" data-src="assets/s2/ext-pricing.webp" data-tall="assets/s2/ext-pricing-tall.webp" alt=""><img class="int" data-src="assets/s2/int-pricing.webp" alt=""><div class="shade"></div></div>
+  <div class="room-bg" aria-hidden="true"><img class="int" data-src="assets/s2/int-pricing.webp" alt=""><div class="shade"></div></div>
   <div class="room-body">
     <nav class="wayfind" aria-label="Back"><a href="#main-street" data-back><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></nav>
     <div class="panel">
@@ -537,7 +521,7 @@ dialog.agree h2:focus{outline:none}</style></head>
   </div>
 </section>
 <section data-view="work" id="work" class="room room-work lay-scrim wide" aria-labelledby="work-h">
-  <div class="room-bg" aria-hidden="true"><img class="ext" data-src="assets/s2/ext-work.webp" data-tall="assets/s2/ext-work-tall.webp" alt=""><img class="int" data-src="assets/s2/int-work.webp" alt=""><div class="shade"></div></div>
+  <div class="room-bg" aria-hidden="true"><img class="int" data-src="assets/s2/int-work.webp" alt=""><div class="shade"></div></div>
   <div class="room-body">
     <nav class="wayfind" aria-label="Back"><a href="#main-street" data-back><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></nav>
     <div class="panel">
@@ -561,7 +545,7 @@ dialog.agree h2:focus{outline:none}</style></head>
   </div>
 </section>
 <section data-view="contact" id="contact" class="room room-contact lay-scrim wide" aria-labelledby="contact-h">
-  <div class="room-bg" aria-hidden="true"><img class="ext" data-src="assets/s2/ext-contact.webp" data-tall="assets/s2/ext-contact-tall.webp" alt=""><img class="int" data-src="assets/s2/int-contact.webp" alt=""><div class="shade"></div></div>
+  <div class="room-bg" aria-hidden="true"><img class="int" data-src="assets/s2/int-contact.webp" alt=""><div class="shade"></div></div>
   <div class="room-body">
     <nav class="wayfind" aria-label="Back"><a href="#main-street" data-back><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></nav>
     <div class="panel">
@@ -717,16 +701,13 @@ document.documentElement.classList.add('js');
   function skip(){if(!animating||skipping)return;skipping=true;document.body.classList.add('instant');pending.splice(0).forEach(f=>f());}
   const viewFor=h=>{h=decodeURIComponent(h.replace(/^#\/?/,''));if(VIEWS.includes(h))return h;if(h in ALIAS)return ALIAS[h];if(document.getElementById(h))return null;return 'street';};
 
-  const PHONEQ=matchMedia('(max-width:760px)');
-  function pickSrc(i){if(i.dataset.src){i.dataset.wide=i.dataset.src;i.removeAttribute('data-src');i.removeAttribute('data-srcset');}
-    const t=i.dataset.tall&&PHONEQ.matches,want=t?i.dataset.tall:i.dataset.wide;i.classList.toggle('is-tall',!!t);if(i.getAttribute('src')!==want)i.src=want;}
-  PHONEQ.addEventListener('change',()=>document.querySelectorAll('img.ext[data-wide]').forEach(pickSrc));
-  function hydrate(s){s.querySelectorAll('img[data-src]').forEach(i=>{pickSrc(i);});
+  const loadImg=i=>{i.src=i.dataset.src;i.removeAttribute('data-src');};
+  function hydrate(s){s.querySelectorAll('img[data-src]').forEach(loadImg);
     return Promise.all([...s.querySelectorAll('.room-bg img')].map(i=>i.decode?i.decode().catch(()=>{}):0));}
   const ready=(s,max=1400)=>Promise.race([hydrate(s),new Promise(r=>setTimeout(r,max))]);
-  function prefetch(v){const s=sec(v);s&&s.querySelectorAll('.room-bg img[data-src]').forEach(i=>{pickSrc(i);});}
+  function prefetch(v){const s=sec(v);s&&s.querySelectorAll('.room-bg img[data-src]').forEach(loadImg);}
 
-  function resetRoom(s){s.classList.remove('ph-ext','ph-int','ph-in','top','walkin','push','leave');}
+  function resetRoom(s){s.classList.remove('ph-int','ph-in','top','walkin','leave');}
   /* camera move toward a point on the street, kept inside the frame */
   const APPROACH_T={about:[.15,.45,1.45],process:[.35,.5,1.45],pricing:[.65,.44,1.45],work:[.78,.45,1.45],contact:[.88,.55,1.45]};
   const APPROACH={about:[.16,.46,1.45],process:[.35,.52,1.45],pricing:[.67,.4,1.45],work:[.79,.4,1.45],contact:[.88,.6,1.45]};
@@ -741,7 +722,7 @@ document.documentElement.classList.add('js');
   function settle(v){
     const s=sec(v);hydrate(s);document.body.classList.add('instant');
     document.querySelectorAll('[data-view]').forEach(x=>{const on=x.dataset.view===v;x.classList.toggle('on',on);if(!on&&x.classList.contains('room'))resetRoom(x);});
-    if(v==='street'){resetStreet();requestAnimationFrame(()=>{if(typeof pans==='function')pans();});}else{resetRoom(s);s.classList.add('ph-int','ph-in');}
+    if(v==='street'){resetStreet();}else{resetRoom(s);s.classList.add('ph-int','ph-in');}
     window.scrollTo(0,0);void document.body.offsetWidth;
     requestAnimationFrame(()=>document.body.classList.remove('instant'));
   }
@@ -775,20 +756,6 @@ document.documentElement.classList.add('js');
     b.classList.add('ph-in');b.classList.remove('top');
     await sleep(900);
   }
-  async function enterFromStreet(v){
-    return walkUp(v);
-    const s=sec(v),load=ready(s);
-    const sp=pickInner().querySelector(`.spot[data-go="${v}"]`);sp&&sp.classList.add('walking');street.classList.add('leaving');
-    await sleep(650);await load;
-    resetRoom(s);s.classList.add('on','top');void s.offsetWidth;
-    s.classList.add('ph-ext');               /* now standing out front */
-    await sleep(2100);
-    s.classList.add('ph-int');               /* through the door */
-    await sleep(1500);
-    street.classList.remove('on');resetStreet();window.scrollTo(0,0);
-    s.classList.add('ph-in');s.classList.remove('top');   /* the room fades back, content appears */
-    await sleep(1000);
-  }
   async function exitToStreet(from){
     const s=sec(from);
     s.classList.add('top');s.classList.remove('ph-in');          /* the content fades away */
@@ -799,25 +766,6 @@ document.documentElement.classList.add('js');
     await sleep(950);
     s.classList.remove('leave');
   }
-  const PHONE='(max-width:760px)';
-  async function roomToRoomPhone(from,to){
-    const a=sec(from),b=sec(to),load=ready(b);
-    a.classList.remove('ph-in');                 /* content fades away */
-    await sleep(600);await load;
-    resetRoom(b);b.classList.add('walkin','on','top');window.scrollTo(0,0);void b.offsetWidth;
-    b.classList.add('ph-ext');                   /* next storefront fades in over this room */
-    await sleep(1350);
-    a.classList.remove('on');resetRoom(a);
-    await sleep(250);
-    b.classList.add('push');                     /* walk toward its door */
-    await sleep(750);
-    b.classList.add('ph-int');                   /* step inside */
-    await sleep(975);
-    b.classList.add('ph-in');b.classList.remove('top');
-    await sleep(900);
-  }
-  async function roomToRoom(from,to){return intoRoom(from,to);}
-
   async function fadeTo(from,to){
     const A=sec(from),Bs=sec(to);
     if(A.classList.contains('room')){A.classList.add('top');A.classList.remove('ph-in');await sleep(450);}else street.classList.add('leaving');
@@ -832,12 +780,12 @@ document.documentElement.classList.add('js');
     if(prev===null||still()){settle(v);focusView(v,prev);return;}
     animating=true;
     try{
-      const hasExt=x=>!!sec(x).querySelector('.ext');
+      const isRoom=x=>ROOMS.includes(x);
       const menu=viaMenu;viaMenu=false;
-      if(menu&&v!=='street'&&hasExt(v))await intoRoom(prev,v);
-      else if(prev==='street'&&hasExt(v))await enterFromStreet(v);
-      else if(v==='street'&&hasExt(prev))await exitToStreet(prev);
-      else if(prev!=='street'&&v!=='street'&&hasExt(v))await roomToRoom(prev,v);
+      if(menu&&v!=='street'&&isRoom(v))await intoRoom(prev,v);
+      else if(prev==='street'&&isRoom(v))await walkUp(v);
+      else if(v==='street'&&isRoom(prev))await exitToStreet(prev);
+      else if(prev!=='street'&&v!=='street'&&isRoom(v))await intoRoom(prev,v);
       else await fadeTo(prev,v);
     }finally{animating=false;skipping=false;pending=[];settle(v);focusView(v,prev);}
     const i=ROOMS.indexOf(v);if(i>-1&&ROOMS[i+1])prefetch(ROOMS[i+1]);
@@ -849,15 +797,6 @@ document.documentElement.classList.add('js');
   /* any click or key during a walk finishes it */
   ['pointerdown','keydown','wheel'].forEach(ev=>document.addEventListener(ev,()=>{if(animating)skip();},{passive:true}));
   document.querySelectorAll('[data-go]').forEach(a=>['mouseenter','focus','touchstart'].forEach(ev=>a.addEventListener(ev,()=>prefetch(a.dataset.go),{once:true,passive:true})));
-  /* street panning on narrow screens */
-  const pl=document.querySelector('.pl'),pr=document.querySelector('.pr');
-  function pans(){pickInner();const max=stage.scrollWidth-stage.clientWidth,big=inner!==tallInner&&max>stage.clientWidth*.12;stage.classList.toggle('fixed',!big);pl.classList.toggle('show',big&&stage.scrollLeft>4);pr.classList.toggle('show',big&&stage.scrollLeft<max-4);}
-  pl.onclick=()=>stage.scrollBy({left:-stage.clientWidth*.45,behavior:still()?'auto':'smooth'});
-  pr.onclick=()=>stage.scrollBy({left:stage.clientWidth*.45,behavior:still()?'auto':'smooth'});
-  stage.addEventListener('scroll',pans,{passive:true});
-  function centerRoad(){stage.scrollLeft=0;pans();}
-  window.addEventListener('resize',centerRoad);
-  requestAnimationFrame(centerRoad);
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   window.addEventListener('hashchange',route);
   /* opening: name writes on over a blurred street, then the signs light one by one */
