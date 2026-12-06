@@ -351,7 +351,6 @@ legend{font-size:15.5px;margin-bottom:6px;padding:0;color:#2F3934}
 .mnav li a i{font:italic 400 17px var(--f);color:var(--amber);width:20px}
 .mnav .mterms{margin-top:14px;font:400 15px var(--f);letter-spacing:.04em;color:rgba(244,236,223,.7);text-decoration:none}.mnav .mterms:hover{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
 .mnav .mcopy{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px clamp(14px,2.2vw,30px);text-align:right;font:400 13px var(--f);letter-spacing:.03em;color:rgba(244,236,223,.6);border-top:1px solid rgba(244,236,223,.1)}
-.mnav .home{margin-top:26px;font:italic 400 19px var(--f);color:var(--paper);text-decoration:none}
 .burger{position:fixed;z-index:40;top:12px;right:12px;display:none;flex-direction:column;justify-content:center;gap:5px;width:48px;height:48px;padding:0 13px;border-radius:14px;background:transparent;border:1.5px solid rgba(255,255,255,.92);box-shadow:0 0 6px rgba(0,0,0,.18),inset 0 0 6px rgba(0,0,0,.1);cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
 .burger:hover,.burger:focus-visible{background:rgba(255,255,255,.12);border-color:#fff}
 .burger.open{background:transparent}.burger.open span{background:#fff}
@@ -667,7 +666,7 @@ dialog.agree h2:focus{outline:none}</style></head>
 
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 <nav class="mnav" id="mnav" aria-label="Site">
-  
+  <div class="wayfind"><a href="#main-street"><span class="ar" aria-hidden="true">←</span><span class="t">Main Street</span></a></div>
   <ol>
     <li><a href="#about"><i>1</i>About us</a></li>
     <li><a href="#process"><i>2</i>Our Process</a></li>
@@ -675,7 +674,6 @@ dialog.agree h2:focus{outline:none}</style></head>
     <li><a href="#work"><i>4</i>Our Work</a></li>
     <li><a href="#contact"><i>5</i>Contact Us</a></li>
   </ol>
-  <a class="home" href="#main-street">← Main Street</a>
   <a class="mterms" href="#terms">Terms &amp; Conditions</a>
   <p class="mcopy">© 2026 Redwood &amp; Robin Web Studio</p>
 </nav>
@@ -814,7 +812,7 @@ document.documentElement.classList.add('js');
   /* phone menu */
   const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
   if(burger&&mnav){
-    const setMenu=(o,byClick)=>{mnav.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);if(o){const f=mnav.querySelector('a');f&&f.focus({preventScroll:true,focusVisible:!byClick});}};
+    const setMenu=(o,byClick)=>{mnav.classList.toggle('open',o);burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);if(o){const f=mnav.querySelector('li a');f&&f.focus({preventScroll:true,focusVisible:!byClick});}};
     burger.addEventListener('click',()=>setMenu(!mnav.classList.contains('open')));
     mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{viaMenu=viewFor(a.hash)!==current;setMenu(false);}));
     /* on Main Street, a click anywhere but a building sign opens the menu; a click off the menu links closes it */
